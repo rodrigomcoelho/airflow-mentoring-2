@@ -1,6 +1,6 @@
 from typing import Any
-from airflow.models.baseoperator import BaseOperator
-from airflow.utils.context import Context
+from airflow.sdk import BaseOperator
+from airflow.sdk import Context
 from time import sleep
 
 class SleepOperator(BaseOperator):

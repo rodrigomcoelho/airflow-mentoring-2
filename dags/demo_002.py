@@ -11,8 +11,8 @@ jrtuighuithbti
 """
 from random import randint
 
-from airflow import DAG
-from airflow.operators.empty import EmptyOperator
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.empty import EmptyOperator
 
 from engineering.operators.sleep import SleepOperator
 from engineering.utils.date import days_ago
@@ -20,7 +20,7 @@ from engineering.utils.date import days_ago
 
 with DAG(
     dag_id="demo002",
-    schedule_interval="@daily",
+    schedule="@daily",
     start_date=days_ago(10),
     catchup=False,
     doc_md=__doc__,

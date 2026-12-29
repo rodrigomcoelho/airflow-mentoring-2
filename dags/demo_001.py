@@ -1,8 +1,8 @@
 from datetime import datetime
 from time import sleep
 
-from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.python import PythonOperator
 from pendulum import timezone
 
 
@@ -14,7 +14,7 @@ def sleep_for(seconds: int) -> None:
 
 with DAG(
     dag_id="demo001",
-    schedule_interval="@daily",
+    schedule="@daily",
     start_date=datetime(2023, 10, 1, tzinfo=timezone("America/Sao_Paulo")),
     catchup=False,
     default_args={
